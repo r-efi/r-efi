@@ -152,6 +152,11 @@
 //!    We use EDK2's `(This, Token)` order instead. An errata has been reported
 //!    to the UEFI forum.
 //!
+//!  * The HTTP Utilities `Parse` prototype in UEFI 2.11 uses an HTTP protocol
+//!    pointer for `This`. We use the HTTP Utilities protocol pointer, matching
+//!    the parameter description and EDK2. An errata has been reported to the
+//!    UEFI forum.
+//!
 //! # Examples
 //!
 //! To write free-standing UEFI applications, you need to disable the entry-point provided by rust

@@ -50,6 +50,7 @@ pub mod hii_package_list;
 pub mod hii_string;
 pub mod http;
 pub mod http_boot_callback;
+pub mod http_utilities;
 pub mod ip4;
 pub mod ip6;
 pub mod load_file;
