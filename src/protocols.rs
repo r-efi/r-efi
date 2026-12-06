@@ -9,6 +9,7 @@
 
 pub mod absolute_pointer;
 pub mod arp;
+pub mod bis;
 pub mod block_io;
 pub mod bus_specific_driver_override;
 pub mod component_name;
