@@ -54,6 +54,7 @@ pub mod http_utilities;
 pub mod ip4;
 pub mod ip4_config2;
 pub mod ip6;
+pub mod ip6_config;
 pub mod load_file;
 pub mod load_file2;
 pub mod loaded_image;
