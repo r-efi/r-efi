@@ -72,6 +72,7 @@ pub mod partition_info;
 pub mod pci_io;
 pub mod platform_driver_override;
 pub mod pxe_base_code;
+pub mod pxe_base_code_callback;
 pub mod rng;
 pub mod service_binding;
 pub mod shell;
