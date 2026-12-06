@@ -37,6 +37,7 @@ pub mod driver_diagnostics2;
 pub mod driver_family_override;
 pub mod driver_supported_efi_version;
 pub mod eap;
+pub mod eap_configuration;
 pub mod file;
 pub mod graphics_output;
 pub mod hii_database;
