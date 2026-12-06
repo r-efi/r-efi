@@ -31,6 +31,7 @@ pub mod dhcp6;
 pub mod disk_io;
 pub mod disk_io2;
 pub mod dns4;
+pub mod dns6;
 pub mod driver_binding;
 pub mod driver_diagnostics2;
 pub mod driver_family_override;
