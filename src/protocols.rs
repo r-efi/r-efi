@@ -66,6 +66,7 @@ pub mod managed_network;
 pub mod memory_attribute;
 pub mod mp_services;
 pub mod mtftp4;
+pub mod mtftp6;
 pub mod partition_info;
 pub mod pci_io;
 pub mod platform_driver_override;
