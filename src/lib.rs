@@ -162,6 +162,15 @@
 //!    the parameter description and EDK2. An errata has been reported to the
 //!    UEFI forum.
 //!
+//!  * UEFI 2.11 defines several `EFI_80211_*` structures used by
+//!    `EFI_WIRELESS_MAC_CONNECTION_PROTOCOL` with inline members where EDK2
+//!    uses pointers (or vice versa): `BssDescription.bss_id` is an inline MAC
+//!    address rather than a pointer, while `AssociateDataToken.data`,
+//!    `AssociateDataToken.result`, `AssociateData.ext_cap_element`, and
+//!    `AuthenticateDataToken.result` are pointers rather than inline members.
+//!    We follow EDK2 in each case. An errata has been reported to the UEFI
+//!    forum.
+//!
 //! # Examples
 //!
 //! To write free-standing UEFI applications, you need to disable the entry-point provided by rust
