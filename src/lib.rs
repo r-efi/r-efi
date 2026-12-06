@@ -143,6 +143,11 @@
 //!    However, all widespread implementations (including EDK2) use a 4-byte
 //!    alignment. An errata has been reported to EDK2 (still pending).
 //!
+//!  * UEFI 2.11 describes the DHCPv6 packet header as a `TransactionId:24`
+//!    bitfield followed by `MessageType:8`. We follow EDK2 and RFC 8415's wire
+//!    format instead, with `MessageType` as the first byte followed by the
+//!    3-byte `TransactionId`. A errata has been reported to the UEFI forum.
+//!
 //! # Examples
 //!
 //! To write free-standing UEFI applications, you need to disable the entry-point provided by rust

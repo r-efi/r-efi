@@ -27,6 +27,7 @@ pub mod device_path_from_text;
 pub mod device_path_to_text;
 pub mod device_path_utilities;
 pub mod dhcp4;
+pub mod dhcp6;
 pub mod disk_io;
 pub mod disk_io2;
 pub mod driver_binding;
