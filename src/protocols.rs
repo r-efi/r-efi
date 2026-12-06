@@ -75,6 +75,7 @@ pub mod pxe_base_code;
 pub mod pxe_base_code_callback;
 pub mod rest;
 pub mod rest_ex;
+pub mod rest_json_structure;
 pub mod rng;
 pub mod service_binding;
 pub mod shell;
