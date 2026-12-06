@@ -152,6 +152,11 @@
 //!    We use EDK2's `(This, Token)` order instead. An errata has been reported
 //!    to the UEFI forum.
 //!
+//!  * UEFI 2.11 lists the TLS master secret as an array of byte pointers.
+//!    We use the 48-byte array defined by EDK2 and RFC 5246 instead, and follow
+//!    EDK2's packed layouts for TLS session data. An errata has been reported to the
+//!    UEFI forum.
+//!
 //!  * The HTTP Utilities `Parse` prototype in UEFI 2.11 uses an HTTP protocol
 //!    pointer for `This`. We use the HTTP Utilities protocol pointer, matching
 //!    the parameter description and EDK2. An errata has been reported to the
