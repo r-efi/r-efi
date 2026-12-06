@@ -15,6 +15,7 @@ pub mod bluetooth_attribute;
 pub mod bluetooth_config;
 pub mod bluetooth_hc;
 pub mod bluetooth_io;
+pub mod bluetooth_le_config;
 pub mod bus_specific_driver_override;
 pub mod component_name;
 pub mod component_name2;
