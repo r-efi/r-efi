@@ -87,6 +87,7 @@ pub mod simple_text_input;
 pub mod simple_text_input_ex;
 pub mod simple_text_output;
 pub mod smbios;
+pub mod supplicant;
 pub mod tcp4;
 pub mod tcp6;
 pub mod timestamp;
