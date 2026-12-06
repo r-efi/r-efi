@@ -3,8 +3,12 @@
 //! The UEFI Specification splits most of its non-core parts into separate protocols. They can
 //! refer to each other, but their documentation and implementation is split apart. We provide
 //! each protocol as a separate module, so it is clearly defined where a symbol belongs to.
+//!
+//! Each child protocol module provides its service-binding GUID, where applicable;
+//! the shared interface is defined in [`service_binding`].
 
 pub mod absolute_pointer;
+pub mod arp;
 pub mod block_io;
 pub mod bus_specific_driver_override;
 pub mod component_name;
