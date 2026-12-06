@@ -71,6 +71,7 @@ pub mod network_interface_identifier;
 pub mod partition_info;
 pub mod pci_io;
 pub mod platform_driver_override;
+pub mod pxe_base_code;
 pub mod rng;
 pub mod service_binding;
 pub mod shell;
