@@ -95,3 +95,4 @@ pub mod tls_config;
 pub mod udp4;
 pub mod udp6;
 pub mod usb_io;
+pub mod vlan_config;
