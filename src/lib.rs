@@ -148,6 +148,10 @@
 //!    format instead, with `MessageType` as the first byte followed by the
 //!    3-byte `TransactionId`. A errata has been reported to the UEFI forum.
 //!
+//!  * The FTPv4 `DataCallback` prototype in UEFI 2.11 takes `(Token, This)`.
+//!    We use EDK2's `(This, Token)` order instead. An errata has been reported
+//!    to the UEFI forum.
+//!
 //! # Examples
 //!
 //! To write free-standing UEFI applications, you need to disable the entry-point provided by rust

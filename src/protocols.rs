@@ -41,6 +41,7 @@ pub mod eap_configuration;
 pub mod eap_management;
 pub mod eap_management2;
 pub mod file;
+pub mod ftp4;
 pub mod graphics_output;
 pub mod hii_database;
 pub mod hii_font;
