@@ -74,6 +74,7 @@ pub mod platform_driver_override;
 pub mod pxe_base_code;
 pub mod pxe_base_code_callback;
 pub mod rest;
+pub mod rest_ex;
 pub mod rng;
 pub mod service_binding;
 pub mod shell;
