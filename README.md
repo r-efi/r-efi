@@ -72,6 +72,11 @@ cargo +nightly build \
     --target x86_64-unknown-uefi
 ```
 
+The development profile in [Cargo.toml](Cargo.toml) only optimizes
+`compiler_builtins` to work around unresolved `fmal` and `rintl` symbols in
+nightly bootstrap builds ([rust-lang/rust#164018](https://github.com/rust-lang/rust/issues/164018)).
+The project itself remains unoptimized.
+
 ##### Build via: foreign target
 
 The project can be built for non-UEFI targets via the standard rust toolchains.

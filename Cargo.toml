@@ -34,6 +34,11 @@ core = { version = '1.0.0', optional = true, package = 'rustc-std-workspace-core
 native = []
 rustc-dep-of-std = ['core']
 
+# Work around unresolved f128 math symbols in unoptimized bootstrap builds.
+# https://github.com/rust-lang/rust/issues/164018
+[profile.dev.package.compiler_builtins]
+opt-level = "s"
+
 [[example]]
 name = "freestanding"
 required-features = ["native"]
