@@ -114,10 +114,14 @@ jobs:
         rustup default "${{ matrix.rust }}"
         rustup component add --toolchain "${{ matrix.rust }}" rust-src
     - name: "Build Project"
+      # XXX: Build `compiler-builtins` with size optimizations as a workaround
+      # for wrong lib-call lowering in LLVM. Tracked upstream in:
+      # https://github.com/rust-lang/rust/issues/164018
       run: |
         cargo build \
           -Zbuild-std=core,compiler_builtins,alloc \
           -Zbuild-std-features=compiler-builtins-mem \
+          --config 'profile.dev.package.compiler_builtins.opt-level="s"' \
           --examples \
           --features native \
           --lib \
