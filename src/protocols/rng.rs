@@ -62,6 +62,14 @@ pub const ALGORITHM_RAW: Algorithm = crate::base::Guid::from_fields(
     0x84,
     &[0x7f, 0xfd, 0xc4, 0xb6, 0x85, 0x61],
 );
+pub const ALGORITHM_ARM_RNDR: Algorithm = crate::base::Guid::from_fields(
+    0x43d2fde3,
+    0x9d4e,
+    0x4d79,
+    0x02,
+    0x96,
+    &[0xa8, 0x9b, 0xca, 0x78, 0x08, 0x41],
+);
 
 pub type ProtocolGetInfo = unsafe extern "efiapi" fn(
     *mut Protocol,
