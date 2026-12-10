@@ -1,5 +1,16 @@
 # r-efi - UEFI Reference Specification Protocol Constants and Definitions
 
+## CHANGES WITH X.Y.Z:
+
+        * Add `Status::is_oem()` to check for OEM status codes.
+
+        * Fix `Status::is_error()` and `Status::is_warning()` to work with OEM
+          status codes.
+
+        Contributions from: TBD
+
+        - Dußlingen, YYYY-MM-DD
+
 ## CHANGES WITH 7.2.0:
 
         * New protocols: EFI_DRIVER_SUPPORTED_EFI_VERSION_PROTOCOL,

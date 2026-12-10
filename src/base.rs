@@ -543,72 +543,72 @@ impl PartialOrd<bool> for Boolean {
 
 impl Status {
     const WIDTH: usize = 8usize * core::mem::size_of::<Status>();
-    const MASK: usize = 0xc0 << (Status::WIDTH - 8);
-    const ERROR_MASK: usize = 0x80 << (Status::WIDTH - 8);
-    const WARNING_MASK: usize = 0x00 << (Status::WIDTH - 8);
+    const ERROR_BIT: usize = 0x80 << (Status::WIDTH - 8);
+    const OEM_BIT: usize = 0x40 << (Status::WIDTH - 8);
 
     /// Success Code
     ///
-    /// This code represents a successfull function invocation. Its value is guaranteed to be 0.
-    /// However, note that warnings are considered success as well, so this is not the only code
-    /// that can be returned by UEFI functions on success. However, in nearly all situations
-    /// warnings are not allowed, so the effective result will be SUCCESS.
+    /// This code represents a successfull function invocation. Its value is
+    /// guaranteed to be 0. However, note that warnings are considered success
+    /// as well, so this is not the only code that can be returned by UEFI
+    /// functions on success. However, in nearly all situations warnings are
+    /// not allowed, so the effective result will be SUCCESS.
     pub const SUCCESS: Status = Status::from_usize(0);
 
     // List of predefined error codes
-    pub const LOAD_ERROR: Status = Status::from_usize(1 | Status::ERROR_MASK);
-    pub const INVALID_PARAMETER: Status = Status::from_usize(2 | Status::ERROR_MASK);
-    pub const UNSUPPORTED: Status = Status::from_usize(3 | Status::ERROR_MASK);
-    pub const BAD_BUFFER_SIZE: Status = Status::from_usize(4 | Status::ERROR_MASK);
-    pub const BUFFER_TOO_SMALL: Status = Status::from_usize(5 | Status::ERROR_MASK);
-    pub const NOT_READY: Status = Status::from_usize(6 | Status::ERROR_MASK);
-    pub const DEVICE_ERROR: Status = Status::from_usize(7 | Status::ERROR_MASK);
-    pub const WRITE_PROTECTED: Status = Status::from_usize(8 | Status::ERROR_MASK);
-    pub const OUT_OF_RESOURCES: Status = Status::from_usize(9 | Status::ERROR_MASK);
-    pub const VOLUME_CORRUPTED: Status = Status::from_usize(10 | Status::ERROR_MASK);
-    pub const VOLUME_FULL: Status = Status::from_usize(11 | Status::ERROR_MASK);
-    pub const NO_MEDIA: Status = Status::from_usize(12 | Status::ERROR_MASK);
-    pub const MEDIA_CHANGED: Status = Status::from_usize(13 | Status::ERROR_MASK);
-    pub const NOT_FOUND: Status = Status::from_usize(14 | Status::ERROR_MASK);
-    pub const ACCESS_DENIED: Status = Status::from_usize(15 | Status::ERROR_MASK);
-    pub const NO_RESPONSE: Status = Status::from_usize(16 | Status::ERROR_MASK);
-    pub const NO_MAPPING: Status = Status::from_usize(17 | Status::ERROR_MASK);
-    pub const TIMEOUT: Status = Status::from_usize(18 | Status::ERROR_MASK);
-    pub const NOT_STARTED: Status = Status::from_usize(19 | Status::ERROR_MASK);
-    pub const ALREADY_STARTED: Status = Status::from_usize(20 | Status::ERROR_MASK);
-    pub const ABORTED: Status = Status::from_usize(21 | Status::ERROR_MASK);
-    pub const ICMP_ERROR: Status = Status::from_usize(22 | Status::ERROR_MASK);
-    pub const TFTP_ERROR: Status = Status::from_usize(23 | Status::ERROR_MASK);
-    pub const PROTOCOL_ERROR: Status = Status::from_usize(24 | Status::ERROR_MASK);
-    pub const INCOMPATIBLE_VERSION: Status = Status::from_usize(25 | Status::ERROR_MASK);
-    pub const SECURITY_VIOLATION: Status = Status::from_usize(26 | Status::ERROR_MASK);
-    pub const CRC_ERROR: Status = Status::from_usize(27 | Status::ERROR_MASK);
-    pub const END_OF_MEDIA: Status = Status::from_usize(28 | Status::ERROR_MASK);
-    pub const END_OF_FILE: Status = Status::from_usize(31 | Status::ERROR_MASK);
-    pub const INVALID_LANGUAGE: Status = Status::from_usize(32 | Status::ERROR_MASK);
-    pub const COMPROMISED_DATA: Status = Status::from_usize(33 | Status::ERROR_MASK);
-    pub const IP_ADDRESS_CONFLICT: Status = Status::from_usize(34 | Status::ERROR_MASK);
-    pub const HTTP_ERROR: Status = Status::from_usize(35 | Status::ERROR_MASK);
+    pub const LOAD_ERROR: Status = Status::from_usize(1 | Status::ERROR_BIT);
+    pub const INVALID_PARAMETER: Status = Status::from_usize(2 | Status::ERROR_BIT);
+    pub const UNSUPPORTED: Status = Status::from_usize(3 | Status::ERROR_BIT);
+    pub const BAD_BUFFER_SIZE: Status = Status::from_usize(4 | Status::ERROR_BIT);
+    pub const BUFFER_TOO_SMALL: Status = Status::from_usize(5 | Status::ERROR_BIT);
+    pub const NOT_READY: Status = Status::from_usize(6 | Status::ERROR_BIT);
+    pub const DEVICE_ERROR: Status = Status::from_usize(7 | Status::ERROR_BIT);
+    pub const WRITE_PROTECTED: Status = Status::from_usize(8 | Status::ERROR_BIT);
+    pub const OUT_OF_RESOURCES: Status = Status::from_usize(9 | Status::ERROR_BIT);
+    pub const VOLUME_CORRUPTED: Status = Status::from_usize(10 | Status::ERROR_BIT);
+    pub const VOLUME_FULL: Status = Status::from_usize(11 | Status::ERROR_BIT);
+    pub const NO_MEDIA: Status = Status::from_usize(12 | Status::ERROR_BIT);
+    pub const MEDIA_CHANGED: Status = Status::from_usize(13 | Status::ERROR_BIT);
+    pub const NOT_FOUND: Status = Status::from_usize(14 | Status::ERROR_BIT);
+    pub const ACCESS_DENIED: Status = Status::from_usize(15 | Status::ERROR_BIT);
+    pub const NO_RESPONSE: Status = Status::from_usize(16 | Status::ERROR_BIT);
+    pub const NO_MAPPING: Status = Status::from_usize(17 | Status::ERROR_BIT);
+    pub const TIMEOUT: Status = Status::from_usize(18 | Status::ERROR_BIT);
+    pub const NOT_STARTED: Status = Status::from_usize(19 | Status::ERROR_BIT);
+    pub const ALREADY_STARTED: Status = Status::from_usize(20 | Status::ERROR_BIT);
+    pub const ABORTED: Status = Status::from_usize(21 | Status::ERROR_BIT);
+    pub const ICMP_ERROR: Status = Status::from_usize(22 | Status::ERROR_BIT);
+    pub const TFTP_ERROR: Status = Status::from_usize(23 | Status::ERROR_BIT);
+    pub const PROTOCOL_ERROR: Status = Status::from_usize(24 | Status::ERROR_BIT);
+    pub const INCOMPATIBLE_VERSION: Status = Status::from_usize(25 | Status::ERROR_BIT);
+    pub const SECURITY_VIOLATION: Status = Status::from_usize(26 | Status::ERROR_BIT);
+    pub const CRC_ERROR: Status = Status::from_usize(27 | Status::ERROR_BIT);
+    pub const END_OF_MEDIA: Status = Status::from_usize(28 | Status::ERROR_BIT);
+    pub const END_OF_FILE: Status = Status::from_usize(31 | Status::ERROR_BIT);
+    pub const INVALID_LANGUAGE: Status = Status::from_usize(32 | Status::ERROR_BIT);
+    pub const COMPROMISED_DATA: Status = Status::from_usize(33 | Status::ERROR_BIT);
+    pub const IP_ADDRESS_CONFLICT: Status = Status::from_usize(34 | Status::ERROR_BIT);
+    pub const HTTP_ERROR: Status = Status::from_usize(35 | Status::ERROR_BIT);
 
     // List of error codes from protocols
     // UDP4
-    pub const NETWORK_UNREACHABLE: Status = Status::from_usize(100 | Status::ERROR_MASK);
-    pub const HOST_UNREACHABLE: Status = Status::from_usize(101 | Status::ERROR_MASK);
-    pub const PROTOCOL_UNREACHABLE: Status = Status::from_usize(102 | Status::ERROR_MASK);
-    pub const PORT_UNREACHABLE: Status = Status::from_usize(103 | Status::ERROR_MASK);
+    pub const NETWORK_UNREACHABLE: Status = Status::from_usize(100 | Status::ERROR_BIT);
+    pub const HOST_UNREACHABLE: Status = Status::from_usize(101 | Status::ERROR_BIT);
+    pub const PROTOCOL_UNREACHABLE: Status = Status::from_usize(102 | Status::ERROR_BIT);
+    pub const PORT_UNREACHABLE: Status = Status::from_usize(103 | Status::ERROR_BIT);
     // TCP4
-    pub const CONNECTION_FIN: Status = Status::from_usize(104 | Status::ERROR_MASK);
-    pub const CONNECTION_RESET: Status = Status::from_usize(105 | Status::ERROR_MASK);
-    pub const CONNECTION_REFUSED: Status = Status::from_usize(106 | Status::ERROR_MASK);
+    pub const CONNECTION_FIN: Status = Status::from_usize(104 | Status::ERROR_BIT);
+    pub const CONNECTION_RESET: Status = Status::from_usize(105 | Status::ERROR_BIT);
+    pub const CONNECTION_REFUSED: Status = Status::from_usize(106 | Status::ERROR_BIT);
 
     // List of predefined warning codes
-    pub const WARN_UNKNOWN_GLYPH: Status = Status::from_usize(1 | Status::WARNING_MASK);
-    pub const WARN_DELETE_FAILURE: Status = Status::from_usize(2 | Status::WARNING_MASK);
-    pub const WARN_WRITE_FAILURE: Status = Status::from_usize(3 | Status::WARNING_MASK);
-    pub const WARN_BUFFER_TOO_SMALL: Status = Status::from_usize(4 | Status::WARNING_MASK);
-    pub const WARN_STALE_DATA: Status = Status::from_usize(5 | Status::WARNING_MASK);
-    pub const WARN_FILE_SYSTEM: Status = Status::from_usize(6 | Status::WARNING_MASK);
-    pub const WARN_RESET_REQUIRED: Status = Status::from_usize(7 | Status::WARNING_MASK);
+    pub const WARN_UNKNOWN_GLYPH: Status = Status::from_usize(1);
+    pub const WARN_DELETE_FAILURE: Status = Status::from_usize(2);
+    pub const WARN_WRITE_FAILURE: Status = Status::from_usize(3);
+    pub const WARN_BUFFER_TOO_SMALL: Status = Status::from_usize(4);
+    pub const WARN_STALE_DATA: Status = Status::from_usize(5);
+    pub const WARN_FILE_SYSTEM: Status = Status::from_usize(6);
+    pub const WARN_RESET_REQUIRED: Status = Status::from_usize(7);
 
     /// Create Status Code from Integer
     ///
@@ -630,8 +630,31 @@ impl Status {
         self.0
     }
 
-    fn mask(&self) -> usize {
-        self.value() & Status::MASK
+    // Check whether this value represents a successfull completion.
+    //
+    // Note: This function is not exported to avoid confusion as to what it
+    // represents. Any UEFI function that returns a warning must also be
+    // considered to be "completed successfully", yet the name `is_success()`
+    // does not reflect that.
+    // We explicitly only export `is_error()` to make sure errors are properly
+    // handled, while warnings can be safely ignored and treated as success, as
+    // far as the operational semantics go.
+    //
+    // Warnings can have side-effects on the system (e.g., delaying execution
+    // of an operation to the next reboot), but the input/output arguments of
+    // the function are properly adjusted as if the operation was successful.
+    // Additionally, warnings are specific to each UEFI function and documented
+    // in the specification. They cannot occur spuriously on random UEFI
+    // functions. However, sloppy error propagation can lead to spurious
+    // warnings.
+    //
+    // Also note that OEM and error codes with a value of 0 but the MSB bits
+    // set are unused and ill-defined in the specification. It is unclear how
+    // exactly they are supposed to be treated, and this would need to be
+    // cleared up before exposing this function.
+    #[allow(unused)]
+    fn is_success(&self) -> ! {
+        core::unreachable!()
     }
 
     /// Check whether this is an error
@@ -640,7 +663,7 @@ impl Status {
     /// operation did not succeed, nor produce any valuable output. Output parameters must be
     /// considered invalid if an error was returned. That is, its content is not well defined.
     pub fn is_error(&self) -> bool {
-        self.mask() == Status::ERROR_MASK
+        self.value() & Status::ERROR_BIT != 0
     }
 
     /// Check whether this is a warning
@@ -650,7 +673,23 @@ impl Status {
     /// operation returns with a warning code, it must be considered successfull, and the output
     /// parameters are valid.
     pub fn is_warning(&self) -> bool {
-        self.value() != 0 && self.mask() == Status::WARNING_MASK
+        // The UEFI specification includes `EFI_SUCCESS` in the range reserved
+        // for warnings, but then does not list it under `Warning Codes` but
+        // under `Success Codes`. Hence, we treat it separately as well.
+        self.value() != 0 && !self.is_error()
+    }
+
+    /// Check whether the status code is an OEM extension
+    ///
+    /// Special ranges of status codes are reserved for OEM extensions and have
+    /// no fixed definition in the specification. Those codes must be
+    /// interpreted based on the extensions of the firmware vendor.
+    ///
+    /// However, OEM codes still honor the error-bit. That is, it is always
+    /// possible to tell whether an OEM code represents an error, a warning, or
+    /// success.
+    pub fn is_oem(&self) -> bool {
+        self.value() & Status::OEM_BIT != 0
     }
 
     pub fn description(&self) -> Option<&str> {
@@ -1035,6 +1074,59 @@ mod tests {
         let status = Status::from_usize(200);
         assert_eq!(status.description(), None);
         assert_eq!(format!("{}", &status), "000000C8");
+    }
+
+    // Verify Status Ranges
+    //
+    // Verify the different fixed ranges of status codes are identified
+    // correctly.
+    #[test]
+    fn status_ranges() {
+        assert!(!Status::from_usize(0).is_warning());
+        assert!(!Status::from_usize(0).is_error());
+        assert!(!Status::from_usize(0).is_oem());
+
+        assert!(Status::from_usize(0x0000000000000001).is_warning());
+        assert!(!Status::from_usize(0x0000000000000001).is_error());
+        assert!(!Status::from_usize(0x0000000000000001).is_oem());
+        assert!(Status::from_usize(0x1fffffffffffffff).is_warning());
+        assert!(!Status::from_usize(0x1fffffffffffffff).is_error());
+        assert!(!Status::from_usize(0x1fffffffffffffff).is_oem());
+
+        assert!(Status::from_usize(0x2000000000000000).is_warning());
+        assert!(!Status::from_usize(0x2000000000000000).is_error());
+        assert!(!Status::from_usize(0x2000000000000000).is_oem());
+        assert!(Status::from_usize(0x3fffffffffffffff).is_warning());
+        assert!(!Status::from_usize(0x3fffffffffffffff).is_error());
+        assert!(!Status::from_usize(0x3fffffffffffffff).is_oem());
+
+        assert!(Status::from_usize(0x4000000000000000).is_warning());
+        assert!(!Status::from_usize(0x4000000000000000).is_error());
+        assert!(Status::from_usize(0x4000000000000000).is_oem());
+        assert!(Status::from_usize(0x7fffffffffffffff).is_warning());
+        assert!(!Status::from_usize(0x7fffffffffffffff).is_error());
+        assert!(Status::from_usize(0x7fffffffffffffff).is_oem());
+
+        assert!(!Status::from_usize(0x8000000000000000).is_warning());
+        assert!(Status::from_usize(0x8000000000000000).is_error());
+        assert!(!Status::from_usize(0x8000000000000000).is_oem());
+        assert!(!Status::from_usize(0x9fffffffffffffff).is_warning());
+        assert!(Status::from_usize(0x9fffffffffffffff).is_error());
+        assert!(!Status::from_usize(0x9fffffffffffffff).is_oem());
+
+        assert!(!Status::from_usize(0xa000000000000000).is_warning());
+        assert!(Status::from_usize(0xa000000000000000).is_error());
+        assert!(!Status::from_usize(0xa000000000000000).is_oem());
+        assert!(!Status::from_usize(0xbfffffffffffffff).is_warning());
+        assert!(Status::from_usize(0xbfffffffffffffff).is_error());
+        assert!(!Status::from_usize(0xbfffffffffffffff).is_oem());
+
+        assert!(!Status::from_usize(0xc000000000000000).is_warning());
+        assert!(Status::from_usize(0xc000000000000000).is_error());
+        assert!(Status::from_usize(0xc000000000000000).is_oem());
+        assert!(!Status::from_usize(0xcfffffffffffffff).is_warning());
+        assert!(Status::from_usize(0xcfffffffffffffff).is_error());
+        assert!(Status::from_usize(0xcfffffffffffffff).is_oem());
     }
 
     // Verify Guid Manipulations
