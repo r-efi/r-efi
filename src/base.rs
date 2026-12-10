@@ -553,10 +553,6 @@ impl Status {
     /// as well, so this is not the only code that can be returned by UEFI
     /// functions on success. However, in nearly all situations warnings are
     /// not allowed, so the effective result will be SUCCESS.
-    ///
-    /// `Status::is_success()` is not provided to ensure warnings are properly
-    /// treated as success with side-effect. Use `Status::is_error()` to check
-    /// whether an operation was completed or not.
     pub const SUCCESS: Status = Status::from_usize(0);
 
     // List of predefined error codes
@@ -634,6 +630,33 @@ impl Status {
         self.0
     }
 
+    // Check whether this value represents a successfull completion.
+    //
+    // Note: This function is not exported to avoid confusion as to what it
+    // represents. Any UEFI function that returns a warning must also be
+    // considered to be "completed successfully", yet the name `is_success()`
+    // does not reflect that.
+    // We explicitly only export `is_error()` to make sure errors are properly
+    // handled, while warnings can be safely ignored and treated as success, as
+    // far as the operational semantics go.
+    //
+    // Warnings can have side-effects on the system (e.g., delaying execution
+    // of an operation to the next reboot), but the input/output arguments of
+    // the function are properly adjusted as if the operation was successful.
+    // Additionally, warnings are specific to each UEFI function and documented
+    // in the specification. They cannot occur spuriously on random UEFI
+    // functions. However, sloppy error propagation can lead to spurious
+    // warnings.
+    //
+    // Also note that OEM and error codes with a value of 0 but the MSB bits
+    // set are unused and ill-defined in the specification. It is unclear how
+    // exactly they are supposed to be treated, and this would need to be
+    // cleared up before exposing this function.
+    #[allow(unused)]
+    fn is_success(&self) -> ! {
+        core::unreachable!()
+    }
+
     /// Check whether this is an error
     ///
     /// This returns true if the given status code is considered an error. Errors mean the
@@ -650,6 +673,9 @@ impl Status {
     /// operation returns with a warning code, it must be considered successfull, and the output
     /// parameters are valid.
     pub fn is_warning(&self) -> bool {
+        // The UEFI specification includes `EFI_SUCCESS` in the range reserved
+        // for warnings, but then does not list it under `Warning Codes` but
+        // under `Success Codes`. Hence, we treat it separately as well.
         self.value() != 0 && !self.is_error()
     }
 
