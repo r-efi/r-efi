@@ -143,6 +143,34 @@
 //!    However, all widespread implementations (including EDK2) use a 4-byte
 //!    alignment. An errata has been reported to EDK2 (still pending).
 //!
+//!  * UEFI 2.11 describes the DHCPv6 packet header as a `TransactionId:24`
+//!    bitfield followed by `MessageType:8`. We follow EDK2 and RFC 8415's wire
+//!    format instead, with `MessageType` as the first byte followed by the
+//!    3-byte `TransactionId`. A errata has been reported to the UEFI forum.
+//!
+//!  * The FTPv4 `DataCallback` prototype in UEFI 2.11 takes `(Token, This)`.
+//!    We use EDK2's `(This, Token)` order instead. An errata has been reported
+//!    to the UEFI forum.
+//!
+//!  * UEFI 2.11 lists the TLS master secret as an array of byte pointers.
+//!    We use the 48-byte array defined by EDK2 and RFC 5246 instead, and follow
+//!    EDK2's packed layouts for TLS session data. An errata has been reported to the
+//!    UEFI forum.
+//!
+//!  * The HTTP Utilities `Parse` prototype in UEFI 2.11 uses an HTTP protocol
+//!    pointer for `This`. We use the HTTP Utilities protocol pointer, matching
+//!    the parameter description and EDK2. An errata has been reported to the
+//!    UEFI forum.
+//!
+//!  * UEFI 2.11 defines several `EFI_80211_*` structures used by
+//!    `EFI_WIRELESS_MAC_CONNECTION_PROTOCOL` with inline members where EDK2
+//!    uses pointers (or vice versa): `BssDescription.bss_id` is an inline MAC
+//!    address rather than a pointer, while `AssociateDataToken.data`,
+//!    `AssociateDataToken.result`, `AssociateData.ext_cap_element`, and
+//!    `AuthenticateDataToken.result` are pointers rather than inline members.
+//!    We follow EDK2 in each case. An errata has been reported to the UEFI
+//!    forum.
+//!
 //! # Examples
 //!
 //! To write free-standing UEFI applications, you need to disable the entry-point provided by rust
